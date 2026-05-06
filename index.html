@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario del Personal Penitenciario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div>
+                <span class="badge">Sistema penitenciario</span>
+                <h1>Formulario del Personal</h1>
+                <p>Registro y administración del personal de un centro penitenciario.</p>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="card form-card">
+                <h2>Registrar personal</h2>
+                <p class="muted">Los datos se guardan directamente en MySQL mediante PHP.</p>
+
+                <form id="personalForm">
+                    <h3>Datos personales</h3>
+                    <div class="grid">
+                        <div class="field">
+                            <label>Nombre completo *</label>
+                            <input type="text" name="nombre_completo" required>
+                        </div>
+                        <div class="field">
+                            <label>Cédula de identidad *</label>
+                            <input type="text" name="ci" required>
+                        </div>
+                        <div class="field">
+                            <label>Fecha de nacimiento</label>
+                            <input type="date" name="fecha_nacimiento">
+                        </div>
+                        <div class="field">
+                            <label>Género</label>
+                            <select name="genero">
+                                <option value="">Seleccione</option>
+                                <option>Masculino</option>
+                                <option>Femenino</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Teléfono</label>
+                            <input type="text" name="telefono">
+                        </div>
+                        <div class="field">
+                            <label>Correo electrónico</label>
+                            <input type="email" name="correo">
+                        </div>
+                        <div class="field full">
+                            <label>Dirección</label>
+                            <input type="text" name="direccion">
+                        </div>
+                    </div>
+
+                    <h3>Datos laborales</h3>
+                    <div class="grid">
+                        <div class="field">
+                            <label>Cargo *</label>
+                            <select name="cargo" required>
+                                <option value="">Seleccione</option>
+                                <option>Guardia penitenciario</option>
+                                <option>Administrador</option>
+                                <option>Director</option>
+                                <option>Médico</option>
+                                <option>Psicólogo</option>
+                                <option>Trabajador social</option>
+                                <option>Personal de limpieza</option>
+                                <option>Personal de cocina</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Área de trabajo</label>
+                            <input type="text" name="area_trabajo" placeholder="Seguridad, Salud, Administración...">
+                        </div>
+                        <div class="field">
+                            <label>Turno *</label>
+                            <select name="turno" required>
+                                <option value="">Seleccione</option>
+                                <option>Mañana</option>
+                                <option>Tarde</option>
+                                <option>Noche</option>
+                                <option>Rotativo</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Fecha de ingreso *</label>
+                            <input type="date" name="fecha_ingreso" required>
+                        </div>
+                        <div class="field">
+                            <label>Estado</label>
+                            <select name="estado">
+                                <option>Activo</option>
+                                <option>Inactivo</option>
+                                <option>Suspendido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3>Acceso al sistema</h3>
+                    <div class="grid">
+                        <div class="field">
+                            <label>Usuario</label>
+                            <input type="text" name="usuario">
+                        </div>
+                        <div class="field">
+                            <label>Contraseña</label>
+                            <input type="password" name="password">
+                        </div>
+                        <div class="field">
+                            <label>Rol *</label>
+                            <select name="rol" required>
+                                <option value="">Seleccione</option>
+                                <option>Admin</option>
+                                <option>Director</option>
+                                <option>Guardia</option>
+                                <option>Salud</option>
+                                <option>Consulta</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label>Observaciones</label>
+                            <textarea name="observaciones" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="message" class="message hidden"></div>
+
+                    <div class="actions">
+                        <button type="submit">Guardar en MySQL</button>
+                        <button type="reset" class="secondary">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card list-card">
+                <div class="list-header">
+                    <div>
+                        <h2>Personal registrado</h2>
+                        <p class="muted">Listado cargado desde la base de datos.</p>
+                    </div>
+                    <button class="secondary" id="btnActualizar">Actualizar</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>CI</th>
+                                <th>Cargo</th>
+                                <th>Turno</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPersonal">
+                            <tr><td colspan="6">Cargando datos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
